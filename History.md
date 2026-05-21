@@ -1,13 +1,20 @@
-[Note: Rob — this is largely my best guess from code evidence and your
-broader project history. Please rewrite with the actual story.]
 
 ## Origins
 
 The pool pump control project began as a replacement for the basic
 mechanical timer and on/off switch that originally controlled the pool
-equipment. The mechanical timer was rigid (one fixed daily run period),
+equipment. The mechanical timers were rigid (one fixed daily run period),
 gave no visibility into pump runtime or pool conditions, and couldn't
 coordinate with the rooftop solar thermal system.
+
+My first improvement was to replace the boost pump timer with a mechanical
+relay (with a 12VDC coil).  The relay coil was driven by two sources.  One
+was a mechanical timer switch that one could twist to set the approximate number
+of minutes the boost pump should run.  The second source was a Mac Mini running
+a cron job that would turn on the boost pump every day for 30-60 minutes around noon.
+It was important with this setup that the mechanical timer for the main pool pump
+was also set to run around noon as it was important to only run the boost pump
+when the main pump was running.
 
 ## Solar thermal integration
 
