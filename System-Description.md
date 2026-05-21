@@ -7,7 +7,7 @@ rooftop solar thermal panels.
 
 [Diagram: signal flow from sensors to Arduino to relays to loads.]
 
-<img width="5712" height="4284" alt="CF530F0C-A528-4818-BBDD-94C20AEAE93C_1_201_a" src="https://github.com/user-attachments/assets/b67f73f1-106c-44a7-87f7-0bd11e385c6d" />
+<img alt="CF530F0C-A528-4818-BBDD-94C20AEAE93C_1_201_a" src="https://github.com/user-attachments/assets/b67f73f1-106c-44a7-87f7-0bd11e385c6d"/>
 
 
 ## Inputs
