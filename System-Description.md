@@ -7,6 +7,9 @@ rooftop solar thermal panels.
 
 [Diagram: signal flow from sensors to Arduino to relays to loads.]
 
+<img width="5712" height="4284" alt="CF530F0C-A528-4818-BBDD-94C20AEAE93C_1_201_a" src="https://github.com/user-attachments/assets/b67f73f1-106c-44a7-87f7-0bd11e385c6d" />
+
+
 ## Inputs
 
 The controller has four analog inputs and three digital inputs:
@@ -36,7 +39,7 @@ The controller has four analog inputs and three digital inputs:
   timer switch is closed, the main pump runs and the boost pump runs
   whenever pressure indicates the main pump has primed.
 
-There is also a four-key membrane keypad on the controller enclosure
+There is also four keys on the controller enclosure
 (Select, Enter, Plus, Minus) used for entering diagnostic modes and
 adjusting time. The Select key cycles through operating modes (Normal,
 Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
