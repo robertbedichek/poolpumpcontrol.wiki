@@ -4,8 +4,8 @@
 
 ### Microcontroller
 
-- **SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
-- **Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
+- SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
+- Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
 
 ### I²C peripherals
 
@@ -18,19 +18,18 @@
 
 ### Signal conditioning
 
-- Optoisolator** [Optocoupler Isolation Board, Icstation DC 12V Optocoupler Isolation Module EL817 1 Channel Opto PNP NPN Signal Converter, Isolator High-Level Trigger 80KHz] — isolates the diverter request input
+- Icstation DC 12V Optocoupler Isolation Module EL817 1 Channel Opto PNP NPN Signal Converter, Isolator High-Level Trigger 80KHz] — isolates the diverter request input
   from the separate solar thermal controller
 - Series 1K ohm resistors and 100 nF ceramic capacitors on analog inputs for RC filtering and input protection
 
 ### User interface
 
-- **Momentary pushbutton** (red, panel mount) — main pump toggle
-- **Four-key membrane keypad** [Note: specific model?] — diagnostic
-  mode entry
+- Momentary pushbutton** (red, panel mount) — main pump toggle
+- Four-key membrane keypad — diagnostic mode entry
 
 ### Power switching (downstream of the Qwiic Quad Relay)
 
-- **240VAC contactor** [Note: brand/model?] — switches power to the
+- 240VAC contactor** [Note: brand/model?] — switches power to the
   pool pump motor; 12VDC coil driven by Relay 1
 - **Boost pump relay** [Note: model?] — driven by Relay 2
 - **Solid-state relay** [Note: model?] — switches 240VAC to the 24VAC
@@ -40,12 +39,12 @@
 
 ### Power supplies
 
-- **12VDC supply** — powers the Arduino, relays, and contactor coil
-- **24VAC transformer** [Note: rating?] — powers the diverter valve motor
+- ALITOVE 12V 5A 60W Power Supply Adapter Universal Regulated Switching Transformer AC110V to DC 12V 5amp
+- 24V 40VA Control Transformer 40VA, Primary 120, 208, 240V Secondary 24V — powers the diverter valve motor
 
 ### Connectivity
 
-- **DriverGenius NT50 USB 2.0 Ethernet Extender Over Cat5e/Cat6/CAT7 - USB Network RJ45 Extender Repeater
+- DriverGenius NT50 USB 2.0 Ethernet Extender Over Cat5e/Cat6/CAT7 - USB Network RJ45 Extender Repeater
 
 ### Enclosure and mechanicals
 
@@ -55,7 +54,7 @@
 
 ## Pool equipment (existing, controlled by this system)
 
-- **Main pool pump** [Note: brand, HP, model]
+- Pentair variable speed pool pump
 - **Boost pump** [Note: brand, HP, model]
 - **Three-way motorized diverter valve** [Note: brand, model]
 - **Filter and pressure gauge** [Note: brand, model]
@@ -63,4 +62,4 @@
 
 ## Host computing
 
-- **M3 Mac mini** — runs `gobble_poolpumpcontrol.py` telemetry parser and forwards to server in DigitalOcean running Linux/nginx
+- M3 Mac mini — runs `gobble_poolpumpcontrol.py` telemetry parser and forwards to server in DigitalOcean running Linux/nginx
