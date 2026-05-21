@@ -1,32 +1,26 @@
-[Note: Rob — please verify quantities, model numbers, and add vendor links.
-I've reconstructed this from what's evident in the code; some specifics
-are guesses.]
+
 
 ## Electronics
 
 ### Microcontroller
 
-- **SparkFun RedBoard** (ATmega328P, Arduino Uno-compatible) — main controller
+- **SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
+- **Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
 
 ### I²C peripherals
 
-- **SparkFun Qwiic Quad Relay** (mechanical, low-voltage) — switches the
-  four output loads
-- **SparkFun 4×20 SerLCD** — operator display
-
+- SparkFun Qwiic Quad Relay
+- SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
 ### Sensors
 
-- **LM36 temperature sensors** (×3) — two in a single waterproof probe
-  assembly for pool water, one for ambient air
-- **0–5VDC pressure transducer** [Note: model number?] — mounted on top
-  of the filter canister, threaded into a tee fitting
+- BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!) assembly for pool water, one for ambient air
+- 0–5VDC pressure transducer** G1/4 Pressure Transducer Sensor, Stainless Steel, 5V Input, 0.5-4.5V Output, for Water Gas Oil, 0-10PSI — mounted on top of the filter canister, threaded into a tee fitting
 
 ### Signal conditioning
 
-- **Optoisolator** [Note: type?] — isolates the diverter request input
+- Optoisolator** [Optocoupler Isolation Board, Icstation DC 12V Optocoupler Isolation Module EL817 1 Channel Opto PNP NPN Signal Converter, Isolator High-Level Trigger 80KHz] — isolates the diverter request input
   from the separate solar thermal controller
-- Series resistors and ceramic capacitors on analog inputs for RC
-  filtering [Note: values currently installed?]
+- Series 1K ohm resistors and 100 nF ceramic capacitors on analog inputs for RC filtering and input protection
 
 ### User interface
 
@@ -51,12 +45,12 @@ are guesses.]
 
 ### Connectivity
 
-- **USB cable** from RedBoard to host Mac mini for telemetry
-- [Note: anything else? Future RS-485 referenced in code comments]
+- **DriverGenius NT50 USB 2.0 Ethernet Extender Over Cat5e/Cat6/CAT7 - USB Network RJ45 Extender Repeater
 
 ### Enclosure and mechanicals
 
-- [Note: enclosure brand/model, mounting hardware]
+
+- [MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover
 - Hookup wire, terminal strips, wire labels
 
 ## Pool equipment (existing, controlled by this system)
@@ -69,5 +63,4 @@ are guesses.]
 
 ## Host computing
 
-- **M3 Mac mini** — runs `gobble_poolpumpcontrol.py` telemetry parser
-  and serves logs/graphs
+- **M3 Mac mini** — runs `gobble_poolpumpcontrol.py` telemetry parser and forwards to server in DigitalOcean running Linux/nginx
