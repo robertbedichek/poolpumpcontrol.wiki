@@ -4,13 +4,25 @@
 
 ### Microcontroller
 
-- SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
+- SparkFun RedBoard - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
+
+<img width="401" height="343" alt="image" src="https://github.com/user-attachments/assets/bb62fab4-0adc-47eb-9351-dd9bc6efab70" />
+
 - Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
+
+<img width="530" height="688" alt="image" src="https://github.com/user-attachments/assets/12db9b78-483e-47ae-ada5-ebac3725cf64" />
+
 
 ### I²C peripherals
 
 - SparkFun Qwiic Quad Relay
+
+<img width="256" height="231" alt="image" src="https://github.com/user-attachments/assets/56fc0d8b-047b-4ede-b3f4-5f31bec5a4bb" />
+
 - SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
+
+<img width="514" height="391" alt="image" src="https://github.com/user-attachments/assets/147c86bb-788a-46a3-995b-6535cdfd0233" />
+
 ### Sensors
 
 - BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!) assembly for pool water, one for ambient air
@@ -18,48 +30,60 @@
 
 ### Signal conditioning
 
-- Icstation DC 12V Optocoupler Isolation Module EL817 1 Channel Opto PNP NPN Signal Converter, Isolator High-Level Trigger 80KHz] — isolates the diverter request input
-  from the separate solar thermal controller
+- Icstation DC 12V Optocoupler Isolation Module EL817 1 Channel Opto PNP NPN Signal Converter, Isolator High-Level Trigger 80KHz] — isolates the diverter request input from the separate solar thermal controller
+
+<img width="153" height="139" alt="image" src="https://github.com/user-attachments/assets/72fc04bc-52b5-41f2-9c53-453deed4daad" />
+
 - Series 1K ohm resistors and 100 nF ceramic capacitors on analog inputs for RC filtering and input protection
 
 ### User interface
 
 - Momentary pushbutton** (red, panel mount) — main pump toggle
-- Four-key membrane keypad — diagnostic mode entry
+- Four keys from Adafruit — diagnostic mode entry
 
 ### Power switching (downstream of the Qwiic Quad Relay)
 
-- 240VAC contactor** [Note: brand/model?] — switches power to the
-  pool pump motor; 12VDC coil driven by Relay 1
-- **Boost pump relay** [Note: model?] — driven by Relay 2
-- **Solid-state relay** [Note: model?] — switches 240VAC to the 24VAC
-  transformer, driven by Relay 3
-- **Single-pole double-throw relay** [Note: model?] — selects diverter
-  valve direction, driven by Relay 4
+
+- (2) Solid State Relay SK40DA Double Circuit DC Control AC Sk-da Single Phase (one for main pump, one for boost pump)
+
+<img width="333" height="448" alt="image" src="https://github.com/user-attachments/assets/c1817eb5-01da-4d2c-9d84-da6456e092e6" />
+
+
 
 ### Power supplies
 
 - ALITOVE 12V 5A 60W Power Supply Adapter Universal Regulated Switching Transformer AC110V to DC 12V 5amp
+
+<img width="475" height="438" alt="image" src="https://github.com/user-attachments/assets/f183c77e-75f4-4e05-ab7a-6a09abcbf6c9" />
+
 - 24V 40VA Control Transformer 40VA, Primary 120, 208, 240V Secondary 24V — powers the diverter valve motor
+
+<img width="311" height="284" alt="image" src="https://github.com/user-attachments/assets/25168410-3ba5-4a3f-ab11-55a9b70caee6" />
+
 
 ### Connectivity
 
 - DriverGenius NT50 USB 2.0 Ethernet Extender Over Cat5e/Cat6/CAT7 - USB Network RJ45 Extender Repeater
 
+<img width="475" height="399" alt="image" src="https://github.com/user-attachments/assets/1f61c8bf-d865-4a5f-893f-21006d260740" />
+
 ### Enclosure and mechanicals
 
 
-- [MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover
+- Outside Electrical Box Plastic Enclosure IP67 Waterproof junction Box Clear Cover Plate with Stainless Steel Buckles 13×13×5.1 inch(330×330×130mm)
+
+<img width="308" height="209" alt="image" src="https://github.com/user-attachments/assets/1f0e0e1d-abf3-4d18-a501-2bf39914fc1c" />
+
 - Hookup wire, terminal strips, wire labels
 
 ## Pool equipment (existing, controlled by this system)
 
 - Pentair variable speed pool pump
-- **Boost pump** [Note: brand, HP, model]
+- Pentair fixed speed boost pump
 - **Three-way motorized diverter valve** [Note: brand, model]
-- **Filter and pressure gauge** [Note: brand, model]
-- **Rooftop solar thermal panels** [Note: brand, square footage]
 
 ## Host computing
 
-- M3 Mac mini — runs `gobble_poolpumpcontrol.py` telemetry parser and forwards to server in DigitalOcean running Linux/nginx
+- Apple 2024 Mac mini Desktop Computer with M4 chip with 10‑core CPU and 10‑core GPU: Built for Apple Intelligence, 16GB Unified Memory, 256GB SSD Storage, Gigabit Ethernet — runs `gobble_poolpumpcontrol.py` telemetry parser and forwards to server in DigitalOcean running Linux/nginx
+
+<img width="457" height="240" alt="image" src="https://github.com/user-attachments/assets/7d4efae1-4296-4af6-9638-9105331b8a8b" />
