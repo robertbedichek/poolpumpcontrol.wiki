@@ -65,6 +65,14 @@ only needs to be on long enough to move the valve (typically under a
 minute), and the controller enforces a five-minute hard timeout on the
 transformer being energized.
 
+Here is the schematic of the Sparkfun Redboard that is at the heart of the controller.
+
+<img width="978" height="740" alt="image" src="https://github.com/user-attachments/assets/3a03ee74-7f25-4c49-a868-32b4699ed28f" />
+
+This schematic shows how the Redboard is connected to the four key switches, the timer switch, temperature and pressure sensors, etc.
+
+<img width="1249" height="858" alt="image" src="https://github.com/user-attachments/assets/d23090ab-9a24-4ac2-8716-2ffd77814d47" />
+
 ## Display
 
 A SparkFun 4×20 SerLCD on the I²C bus shows the current time, valve
