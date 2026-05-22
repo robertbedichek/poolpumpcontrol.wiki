@@ -26,6 +26,9 @@ The controller has four analog inputs and three digital inputs:
   for redundancy. The control logic averages the two when both are valid,
   uses just one if the other reads out of range, and reports both as
   failed if both go out of range.
+
+<img width="783" height="828" alt="image" src="https://github.com/user-attachments/assets/708888a5-fe3d-42a8-a430-b9cd7bb380d3" />
+
 - **Pressure (A2)** — a 0–5VDC pressure sensor mounted on top of the
   filter canister. Calibrated empirically. Used both to detect overpressure
   conditions and to confirm the main pump is actually moving water before
@@ -35,6 +38,9 @@ The controller has four analog inputs and three digital inputs:
 
 - **Outside Temperature (A3)** — a third LM36 sensing ambient air near
   the pool equipment, mostly used for telemetry and reference.
+
+<img width="1037" height="473" alt="image" src="https://github.com/user-attachments/assets/76cc7abd-246b-42e5-8232-01968dfe866e" />
+
 - **Diverter Request (D5)** — a digital input driven by an optoisolator
   from the separate solar thermal controller. When this input goes low,
   the solar thermal controller is requesting that pool water be routed
@@ -48,6 +54,9 @@ The controller has four analog inputs and three digital inputs:
   outside of the house, used to schedule pool-cleaner runs. While the
   timer switch is closed, the main pump runs and the boost pump runs
   whenever pressure indicates the main pump has primed.
+
+<img width="602" height="916" alt="image" src="https://github.com/user-attachments/assets/cecc0fc3-9c54-42d8-b765-6e28e4c7eb0f" />
+
 
 There are also four keys on the controller enclosure
 (Select, Enter, Plus, Minus) used for entering diagnostic modes and
