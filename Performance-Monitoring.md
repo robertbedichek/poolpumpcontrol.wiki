@@ -1,6 +1,8 @@
 The controller emits telemetry continuously over its USB serial connection.
 A host Mac mini reads this stream via `gobble_poolpumpcontrol.py`, which
-parses and logs the data, and (optionally) serves graphs for remote viewing.
+parses and logs the data, and pushes this data to a "droplet" (virtual machine)
+hosted by DigitalOcean that serves [graphs](https://bedichek.org/home).  This is a sample
+graph.
 
 <img width="1235" height="641" alt="image" src="https://github.com/user-attachments/assets/1098f050-6bbe-4b7b-9fc7-19d0167df822" />
 
