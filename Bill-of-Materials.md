@@ -42,10 +42,18 @@
 
 - Series 1K ohm resistors and 100 nF ceramic capacitors on analog inputs for RC filtering and input protection
 
+<img width="65" height="63" alt="image" src="https://github.com/user-attachments/assets/31a0f2fa-eeb1-406d-8b5c-748a4e080168" />
+
 ### User interface
 
 - Momentary pushbutton** (red, panel mount) — main pump toggle
+
+<img width="143" height="106" alt="image" src="https://github.com/user-attachments/assets/5eec758b-9de2-48d9-affe-c1c61fe9285a" />
+
 - Four keys from Adafruit — diagnostic mode entry
+
+<img width="102" height="169" alt="image" src="https://github.com/user-attachments/assets/5150f437-1fe2-4f0c-9da2-31d787cd6703" />
+
 
 ### Power switching (downstream of the Qwiic Quad Relay)
 
@@ -89,8 +97,16 @@
 ## Pool equipment (existing, controlled by this system)
 
 - Pentair variable speed pool pump
+<img width="673" height="1184" alt="image" src="https://github.com/user-attachments/assets/ebaf1004-08a8-48b7-b9ca-82963f039ea2" />
+
 - Pentair fixed speed boost pump
-- **Three-way motorized diverter valve** [Note: brand, model]
+
+<img width="574" height="1020" alt="image" src="https://github.com/user-attachments/assets/28d94dc6-106b-4665-a671-25b2628d7afa" />
+
+- **Three-way motorized diverter valve** Pentair Compool Valve Actuator, 24VAC, 180 Degree
+
+<img width="572" height="435" alt="image" src="https://github.com/user-attachments/assets/a079e6a1-5ea7-4765-8080-9c095eb185f8" />
+
 
 ## Host computing
 
