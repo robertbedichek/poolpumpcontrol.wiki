@@ -71,8 +71,9 @@ Here is the schematic of the Sparkfun Redboard that is at the heart of the contr
 
 This schematic shows how the Redboard is connected to the four key switches, the timer switch, temperature and pressure sensors, etc.
 
-<img width="1249" height="858" alt="image" src="https://github.com/user-attachments/assets/d23090ab-9a24-4ac2-8716-2ffd77814d47" />
+<img width="1148" height="791" alt="image" src="https://github.com/user-attachments/assets/704f97a8-31e2-4392-8cee-6b635f670581" />
 
+[PDF](https://github.com/robertbedichek/poolpumpcontrol/blob/main/PoolPumpControl_Schematic.pdf)
 ## Display
 
 A SparkFun 4×20 SerLCD on the I²C bus shows the current time, valve
