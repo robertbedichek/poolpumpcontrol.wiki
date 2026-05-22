@@ -9,7 +9,7 @@ This is the controller before installation, in early 2025.
 
 <img alt="CF530F0C-A528-4818-BBDD-94C20AEAE93C_1_201_a" src="https://github.com/user-attachments/assets/b67f73f1-106c-44a7-87f7-0bd11e385c6d"/>
 
-After installation and the addition of RC noise filters for the analog inputs and connection to sensors.  
+After installation and the addition of RC noise filters for the analog inputs, removal of the yellow button, and connection to sensors, power, and outputs.  
 
 <img width="1000" height="847" alt="image" src="https://github.com/user-attachments/assets/2462a988-5d62-48bb-a522-db49c5b34c73" />
 
@@ -17,15 +17,11 @@ After installation and the addition of RC noise filters for the analog inputs an
 
 ## Inputs
 
-The controller has four analog inputs and three digital inputs:
+The controller has four analog inputs and three digital inputs.
 
-- **Pool Temperature 1 (A0)** — an LM36 temperature sensor immersed in
+- **Pool Temperature 1 and 2 (A0 and A1)** — a pair of TMP36 temperature sensor immersed in
   the pool water about a foot deep under the diving board. Output is
   0–5VDC, calibrated to give 10 mV per °C above a 500 mV reference at 0°C.
-- **Pool Temperature 2 (A1)** — a second LM36 in the same probe assembly,
-  for redundancy. The control logic averages the two when both are valid,
-  uses just one if the other reads out of range, and reports both as
-  failed if both go out of range.
 
 <img width="783" height="828" alt="image" src="https://github.com/user-attachments/assets/708888a5-fe3d-42a8-a430-b9cd7bb380d3" />
 
@@ -36,7 +32,7 @@ The controller has four analog inputs and three digital inputs:
 
 <img width="701" height="802" alt="image" src="https://github.com/user-attachments/assets/27229ffa-12a5-44d8-ac78-d4b2b3cb8696" />
 
-- **Outside Temperature (A3)** — a third LM36 sensing ambient air near
+- **Outside Temperature (A3)** — a third TMP36 sensing ambient air near
   the pool equipment, mostly used for telemetry and reference.
 
 <img width="1037" height="473" alt="image" src="https://github.com/user-attachments/assets/76cc7abd-246b-42e5-8232-01968dfe866e" />
@@ -50,6 +46,8 @@ The controller has four analog inputs and three digital inputs:
   drain-down timing.  This button is not very useful and currently is
   tucked inside the controller enclosure, not normally used.  I may 
   remove it at some point.
+<img width="137" height="152" alt="image" src="https://github.com/user-attachments/assets/ee7b20f1-3cca-46ff-9868-a415a096808a" />
+
 - **Timer Switch (D8)** — a mechanical timer switch mounted on the
   outside of the house, used to schedule pool-cleaner runs. While the
   timer switch is closed, the main pump runs and the boost pump runs
@@ -63,31 +61,40 @@ There are also four keys on the controller enclosure
 adjusting time. The Select key cycles through operating modes (Normal,
 Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
 
+<img width="103" height="183" alt="image" src="https://github.com/user-attachments/assets/132a468f-c50e-4a00-8f92-a325c7029da5" />
+
+
 ## Outputs
 
-All loads are switched through a SparkFun Qwiic Quad Relay board over
-I²C. The four relays drive:
+The controller sends commands of the I2C bus to a Sparkfun 4-relay board.
 
-- **Relay 1** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the main pool pump.  This is the SSR:
+<img width="208" height="130" alt="image" src="https://github.com/user-attachments/assets/648964b1-a472-430f-8f84-7cfe7fdf296d" />
+
+The first two relays control SSRs that powers the main pump and the boost pump.  Here is a flow diagram for the main pump (the boost pump has the same flow).
+
+<img width="926" height="110" alt="image" src="https://github.com/user-attachments/assets/f727c5eb-1aa8-4a5b-ae46-1cb9d862b80b" />
+
+This is the double-pole SSR that is driven by Relay 1 and that gates the 230VAC to the main pump.
 
 <img width="628" height="843" alt="image" src="https://github.com/user-attachments/assets/d4cd533a-ac89-49f9-adab-f4b98f71f079" />
 
-and this is the pump:
+and this is the pump.
 
 <img width="681" height="1243" alt="image" src="https://github.com/user-attachments/assets/3c892732-deeb-4f47-a89e-0a446a0da3e5" />
 
-
-- **Relay 2** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the boost pump.  This is the SSR:
+This is the double-pole SSR that is driven by Relay 2 and that gates the 230VAC to the boost pump.
 
 <img width="704" height="1011" alt="image" src="https://github.com/user-attachments/assets/386bbad6-04cf-41d2-8039-c68055d87b2c" />
 
-and this is the boost pump:
+and this is the boost pump.
 
 <img width="675" height="1094" alt="image" src="https://github.com/user-attachments/assets/82cbc2a6-ad13-4333-8d17-a0ca268e02c7" />
 
 
 - **Relay 3** — drives 12V to the control input of a single-pole SSR that feeds 120VAC to a 24VAC
   transformer.  This transformer is used to drive the diverter valve motor.  The SSR and the transformer are in the controller enclosure.
+
+<img width="388" height="167" alt="image" src="https://github.com/user-attachments/assets/5bde03e8-8c10-4715-a6bb-a24ed30fe9bd" />
 
 - **Relay 4** — selects diverter valve direction. When this relay is
   energized *and* the 24VAC transformer is on, the diverter valve motor
