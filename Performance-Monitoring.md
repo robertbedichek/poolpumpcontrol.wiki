@@ -81,5 +81,13 @@ launchd-managed daemon. It reads from the USB serial port, parses each
 line, and writes to a log file. A separate process generates graphs from
 the log file periodically and serves them via a web page.
 
-A nightly cron job rotates the log file and retains the last several
+If the gobble script detects a comment line with the word "alert", it forwards this
+to a [PushOver](https://pushover.net/) notification.  I get these on my iPhone
+and they are very helpful.  Here is an example (with a lot of rebooting due to 
+software updates).
+
+<img width="178" height="367" alt="image" src="https://github.com/user-attachments/assets/dd3eb478-0025-457e-877c-fab75e720b8b" />
+
+
+A nightly cron job running on the DigitalOcean droplet rotates the log file and retains the last several
 days of history.
