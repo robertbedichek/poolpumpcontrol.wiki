@@ -32,13 +32,15 @@ The controller has four analog inputs and three digital inputs:
   through the roof panels for heating.
 - **Red Button (D7)** — a momentary-contact pushbutton on the controller
   enclosure. Pressing it toggles the main pump on or off, subject to
-  drain-down timing.
+  drain-down timing.  This button is not very useful and currently is
+  tucked inside the controller enclosure, not normally used.  I may 
+  remove it at some point.
 - **Timer Switch (D8)** — a mechanical timer switch mounted on the
   outside of the house, used to schedule pool-cleaner runs. While the
   timer switch is closed, the main pump runs and the boost pump runs
   whenever pressure indicates the main pump has primed.
 
-There is also four keys on the controller enclosure
+There are also four keys on the controller enclosure
 (Select, Enter, Plus, Minus) used for entering diagnostic modes and
 adjusting time. The Select key cycles through operating modes (Normal,
 Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
@@ -48,11 +50,10 @@ Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
 All loads are switched through a SparkFun Qwiic Quad Relay board over
 I²C. The four relays drive:
 
-- **Relay 1** — energizes the coil of a 240VAC contactor that powers
-  the main pool pump.
-- **Relay 2** — energizes the relay that powers the boost pump.
-- **Relay 3** — switches power to the SSR that energizes the 24VAC
-  transformer used to drive the diverter valve motor.
+- **Relay 1** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the main pool pump.
+- **Relay 2** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the boost pump.
+- **Relay 3** — drives 12V to the control input of a single-pole SSR that feeds 120VAC to a 24VAC
+  transformer.  This transformer is used to drive the diverter valve motor.
 - **Relay 4** — selects diverter valve direction. When this relay is
   energized *and* the 24VAC transformer is on, the diverter valve motor
   runs in the direction to send water to the roof panels. When the
