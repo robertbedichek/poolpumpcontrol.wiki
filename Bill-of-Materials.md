@@ -60,6 +60,10 @@
 
 <img width="311" height="284" alt="image" src="https://github.com/user-attachments/assets/25168410-3ba5-4a3f-ab11-55a9b70caee6" />
 
+- DIANN 12V to 5V 3A 15W Buck Converter Module - DC to DC  - supplies 5VDC to the USB-over-Cat-5 device
+
+<img width="456" height="463" alt="image" src="https://github.com/user-attachments/assets/6629bd34-71de-4a34-a425-396d4537d907" />
+
 
 ### Connectivity
 
