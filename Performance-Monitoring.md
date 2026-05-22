@@ -2,7 +2,8 @@ The controller emits telemetry continuously over its USB serial connection.
 A host Mac mini reads this stream via `gobble_poolpumpcontrol.py`, which
 parses and logs the data, and pushes this data to a "droplet" (virtual machine)
 hosted by DigitalOcean that serves [graphs](https://bedichek.org/home).  This is a sample
-graph.
+graph (not the gobble script was not running for several hours on May 20th, thus the straight
+lines on that day).
 
 <img width="1235" height="641" alt="image" src="https://github.com/user-attachments/assets/1098f050-6bbe-4b7b-9fc7-19d0167df822" />
 
@@ -74,7 +75,7 @@ intervals:
 This balances temporal resolution against log volume — interesting events
 are captured at high resolution while quiescent periods are compressed.
 
-## Host-side processing
+## Host-side processing, telemetry history, and alert notification
 
 The Mac mini side runs `gobble_poolpumpcontrol.py` continuously as a
 launchd-managed daemon. It reads from the USB serial port, parses each
@@ -89,5 +90,5 @@ software updates).
 <img width="178" height="367" alt="image" src="https://github.com/user-attachments/assets/dd3eb478-0025-457e-877c-fab75e720b8b" />
 
 
-A nightly cron job running on the DigitalOcean droplet rotates the log file and retains the last several
-days of history.
+A nightly cron job running on the DigitalOcean droplet rotates the log file and retains the old files.  There is currently
+no trimming of the history, so one can look back to the performance over any period when the system was running.
