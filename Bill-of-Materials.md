@@ -26,7 +26,13 @@
 ### Sensors
 
 - BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!) assembly for pool water, one for ambient air
+
+<img width="136" height="127" alt="image" src="https://github.com/user-attachments/assets/9671aa8a-7a68-4327-8f79-19135add9228" />
+
 - 0–5VDC pressure transducer** G1/4 Pressure Transducer Sensor, Stainless Steel, 5V Input, 0.5-4.5V Output, for Water Gas Oil, 0-10PSI — mounted on top of the filter canister, threaded into a tee fitting
+
+<img width="311" height="250" alt="image" src="https://github.com/user-attachments/assets/2dc14a68-f0d0-4518-81ed-449a718febea" />
+
 
 ### Signal conditioning
 
