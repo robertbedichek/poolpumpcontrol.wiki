@@ -36,6 +36,13 @@ SSR, transformer) for the actual load switching.
 
 ## Reliability improvements
 
+Before using double-pole SSRs to switch the 230VAC to the pumps, I used
+mechanical relays.  However, the controller would sometimes reset when
+these relays switched.  I tried mitigating with bypass capacitors, freewheeling
+diodes, etc., but these didn't work.  Switching to SSRs meant that I had to be
+able to fit heat sinks into the utility boxes that used to house the mechanical
+timer.
+
 Over time, the firmware accumulated defensive coding patterns that
 weren't in the early versions: a hardware watchdog timer, brown-out
 reset detection, sensor range validation with EMA filtering, drain-down
@@ -44,13 +51,15 @@ thresholds for pool vs roof mode, and trimmed-mean noise rejection on
 the analog inputs.
 
 The MCUSR-based reset cause detection in `setup()` was added after
-observing occasional unexplained reboots — knowing whether a reboot
-came from the watchdog vs a brown-out vs power-on helps diagnose
+observing occasional unexplained reboots (even after switching from mechanical
+relays for the 230VAC switching to SSRs) — knowing whether a reboot
+came from the watchdog vs a brown-out vs power-on I hope will help diagnose
 intermittent power or hang issues.
 
 ## Telemetry
 
-The decision to log telemetry to a host Mac mini rather than store it
-on the Arduino (which has very limited memory and no easy data offload)
-was made early. The `gobble_poolpumpcontrol.py` parser script grew
+The decision to log telemetry worked out very well.  I can often spot problems
+from the  [graphs](https://bedichek.org/home), but sometimes I have to look
+at the events that aren't graphed, but are present in the 
+[log file](https://bedichek.org/home/poolpumpcontrol.txt). The `gobble_poolpumpcontrol.py` parser script grew
 over time to match telemetry-format additions in the Arduino firmware.
