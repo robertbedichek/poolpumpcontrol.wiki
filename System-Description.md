@@ -5,8 +5,14 @@ rooftop solar thermal panels.
 
 ## Controller
 
+This is the controller before installation, in early 2025.
 
 <img alt="CF530F0C-A528-4818-BBDD-94C20AEAE93C_1_201_a" src="https://github.com/user-attachments/assets/b67f73f1-106c-44a7-87f7-0bd11e385c6d"/>
+
+After installation and the addition of RC noise filters for the analog inputs and connection to sensors.  
+
+<img width="1000" height="847" alt="image" src="https://github.com/user-attachments/assets/2462a988-5d62-48bb-a522-db49c5b34c73" />
+
 
 
 ## Inputs
@@ -24,6 +30,9 @@ The controller has four analog inputs and three digital inputs:
   filter canister. Calibrated empirically. Used both to detect overpressure
   conditions and to confirm the main pump is actually moving water before
   enabling the boost pump.
+
+<img width="701" height="802" alt="image" src="https://github.com/user-attachments/assets/27229ffa-12a5-44d8-ac78-d4b2b3cb8696" />
+
 - **Outside Temperature (A3)** — a third LM36 sensing ambient air near
   the pool equipment, mostly used for telemetry and reference.
 - **Diverter Request (D5)** — a digital input driven by an optoisolator
@@ -50,10 +59,27 @@ Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
 All loads are switched through a SparkFun Qwiic Quad Relay board over
 I²C. The four relays drive:
 
-- **Relay 1** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the main pool pump.
-- **Relay 2** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the boost pump.
+- **Relay 1** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the main pool pump.  This is the SSR:
+
+<img width="628" height="843" alt="image" src="https://github.com/user-attachments/assets/d4cd533a-ac89-49f9-adab-f4b98f71f079" />
+
+and this is the pump:
+
+<img width="681" height="1243" alt="image" src="https://github.com/user-attachments/assets/3c892732-deeb-4f47-a89e-0a446a0da3e5" />
+
+
+- **Relay 2** — drives 12V to the control inputs of the double-pole SSR that feeds 240VAC to the boost pump.  This is the SSR:
+
+<img width="704" height="1011" alt="image" src="https://github.com/user-attachments/assets/386bbad6-04cf-41d2-8039-c68055d87b2c" />
+
+and this is the boost pump:
+
+<img width="675" height="1094" alt="image" src="https://github.com/user-attachments/assets/82cbc2a6-ad13-4333-8d17-a0ca268e02c7" />
+
+
 - **Relay 3** — drives 12V to the control input of a single-pole SSR that feeds 120VAC to a 24VAC
-  transformer.  This transformer is used to drive the diverter valve motor.
+  transformer.  This transformer is used to drive the diverter valve motor.  The SSR and the transformer are in the controller enclosure.
+
 - **Relay 4** — selects diverter valve direction. When this relay is
   energized *and* the 24VAC transformer is on, the diverter valve motor
   runs in the direction to send water to the roof panels. When the
@@ -63,7 +89,10 @@ I²C. The four relays drive:
 The diverter valve is a motorized three-way valve. The 24VAC transformer
 only needs to be on long enough to move the valve (typically under a
 minute), and the controller enforces a five-minute hard timeout on the
-transformer being energized.
+transformer being energized.  This is the diverter valve:
+
+<img width="621" height="417" alt="image" src="https://github.com/user-attachments/assets/c922df83-e237-478e-b210-10eea1608442" />
+
 
 ## Schematics
 
@@ -95,7 +124,9 @@ A SparkFun 4×20 SerLCD on the I²C bus shows the current time, valve
 position, operating mode, three temperatures, filter pressure, main
 pump runtime, and time spent with the valve in roof position.
 
-[Photo: close-up of LCD showing typical operational display.]
+<img width="259" height="100" alt="image" src="https://github.com/user-attachments/assets/6d8bf6f0-7e05-4d00-b365-8dfdd3e21d20" />
+
+The display is showing 9:17 in the morning, the Pool Pump on, Normal mode (not diagnostic mode), the pool temperature sensors are reporting 83.5F and 81.9F, the air temperature is 63.4F, the pressure is 13.6 PSI, the main pump has been running for 16 seconds and the boost pump is not running.
 
 ## Operating modes
 
