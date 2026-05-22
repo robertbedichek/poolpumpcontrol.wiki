@@ -2,18 +2,28 @@ The controller emits telemetry continuously over its USB serial connection.
 A host Mac mini reads this stream via `gobble_poolpumpcontrol.py`, which
 parses and logs the data, and (optionally) serves graphs for remote viewing.
 
-[Screenshot: typical day's telemetry graph showing pressure, temperatures,
-and pump state over 24 hours, with a link to the live graph site.]
+<img width="1235" height="641" alt="image" src="https://github.com/user-attachments/assets/1098f050-6bbe-4b7b-9fc7-19d0167df822" />
 
 ## Telemetry format
 
-Each telemetry line looks like:
+Sample telemetry
 
 ```
-2025-05-23 14:32:15  78.4  78.1  82.3 22.1   1   1   0   0    0
+# Date     Time      Pl1  Pl2  Out   PSI   Pmp Bst Req Roof Mode Boot
+2026-05-22 09:15:03  83.7 82.0 64.3  0.1   0   0   0   0    0    P
+# press of red button
+# turn_main_pump_on(): 144230103
+2026-05-22 09:16:57  83.8 82.1 63.5  0.0   1   0   0   0    0    P
+2026-05-22 09:17:03  83.4 82.1 63.4  2.6   1   0   0   0    0    P
+2026-05-22 09:17:04  83.5 81.9 63.4  6.5   1   0   0   0    0    P
+2026-05-22 09:17:05  83.7 82.0 63.4 12.0   1   0   0   0    0    P
+2026-05-22 09:17:07  83.6 82.0 63.4 13.7   1   0   0   0    0    P
+2026-05-22 09:17:09  83.5 81.9 63.4 12.9   1   0   0   0    0    P
+2026-05-22 09:17:11  83.4 81.9 63.4 13.5   1   0   0   0    0    P
+# turn_main_pump_off(): red button off-time: 144264854
 ```
 
-The fields, in order, are:
+The fields of the data lines are:
 
 - **Date and time** in `YYYY-MM-DD HH:MM:SS` format
 - **Pool Temperature 1** in °F (or `  -` if sensor failed)
@@ -25,11 +35,16 @@ The fields, in order, are:
 - **Diverter request input** (1 = solar thermal controller is requesting roof mode)
 - **Valve in roof position** (1 = sending water to roof, 0 = returning to pool)
 - **Operating mode** (0 = Normal, others are diagnostic modes)
+- **Cause of last reboot**
+-- **W** Watchdog timer fired (no progress for eight seconds)
+-- **B** Brownout (low Vcc voltage)
+-- **X** External reset pushed
+-- **P** Power-on
 
-A header line is emitted every 20 records for readability:
+A header line is emitted every 20 records for readability and for the Javascript plotting code to know which positions each field is in:
 
 ```
-# Date     Time      Pl1  Pl2  Out   PSI   Pmp Bst Req Roof Mode
+# Date     Time      Pl1  Pl2  Out   PSI   Pmp Bst Req Roof Mode Boot
 ```
 
 Lines beginning with `#` are also used for alerts, configuration changes,
