@@ -1,6 +1,6 @@
 ## Operating modes
 
-The controller has six operating modes, accessible via the Select key:
+The controller code is in `poolpumpcontrol.ino` in this repository.  Here we give a brief overview of this code, but best to read the code to learn more. The controller has six operating modes, accessible via the Select key:
 
 - **Normal** — default operational mode; all control logic active.
 - **Safe** — non-operational; useful for system inspection.
