@@ -1,7 +1,9 @@
 The controller emits telemetry continuously over its USB serial connection.
 A host Mac mini reads this stream via `gobble_poolpumpcontrol.py`, which
 parses and logs the data, and pushes this data to a "droplet" (virtual machine)
-hosted by DigitalOcean that serves [graphs](https://bedichek.org/home).  This is a sample
+hosted by DigitalOcean that serves [graphs](https://bedichek.org/home).  
+
+This is a sample
 graph (not the gobble script was not running for several hours on May 20th, thus the straight
 lines on that day).
 
