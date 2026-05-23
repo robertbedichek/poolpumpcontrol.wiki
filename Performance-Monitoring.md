@@ -1,3 +1,11 @@
+## Telemetry
+
+The decision to log telemetry worked out very well.  I can often spot problems
+from the  [graphs](https://bedichek.org/home), but sometimes I have to look
+at the events that aren't graphed, but are present in the 
+[log file](https://bedichek.org/home/poolpumpcontrol.txt). The `gobble_poolpumpcontrol.py` parser script grew
+over time to match telemetry-format additions in the Arduino firmware.
+
 The controller emits telemetry continuously over its USB serial connection.
 A host Mac mini reads this stream via `gobble_poolpumpcontrol.py`, which
 parses and logs the data, and pushes this data to a "droplet" (virtual machine)
