@@ -4,7 +4,7 @@ parses and logs the data, and pushes this data to a "droplet" (virtual machine)
 hosted by DigitalOcean that serves [graphs](https://bedichek.org/home).  
 
 This is a sample
-graph (not the gobble script was not running for several hours on May 20th, thus the straight
+graph (note: the gobble script was not running for several hours on May 20th, thus the straight
 lines on that day).
 
 <img width="1235" height="641" alt="image" src="https://github.com/user-attachments/assets/1098f050-6bbe-4b7b-9fc7-19d0167df822" />
