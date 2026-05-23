@@ -2,6 +2,9 @@ This is the Pool Pump Control project — an Arduino-based controller that
 manages a residential pool pump, boost pump, and a motorized diverter valve
 that can redirect pool water through rooftop solar thermal panels for heating.
 
+<img width="821" height="765" alt="image" src="https://github.com/user-attachments/assets/c62da69b-f382-48d6-ad9f-f699f0c74f34" />
+
+
 The system replaces the rudimentary mechanical timers and manual controls
 typical of residential pool installations. It coordinates pump operation
 with solar heating, runs scheduled daily filtering, enforces overpressure
