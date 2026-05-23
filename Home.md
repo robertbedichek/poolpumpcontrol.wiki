@@ -11,15 +11,7 @@ with solar heating, runs scheduled daily filtering, enforces overpressure
 and runtime safety limits, and emits live telemetry over USB serial to a
 host computer for logging and remote visibility.
 
-The hardware is a SparkFun RedBoard (ATmega328P) in an enclosure mounted
-near the pool equipment, driving a SparkFun Qwiic Quad Relay board that
-in turn switches a pool pump contactor, a boost pump relay, a 24VAC
-transformer SSR, and the diverter valve direction relay. A 4×20 SerLCD
-displays operational status, and a host Mac mini reads the serial
-telemetry stream for logging and analysis.
 
-The controller code is in `poolpumpcontrol.ino` in this repository.
-The Mac-side telemetry parser is `gobble_poolpumpcontrol.py`.
 
 ## Pages
 
