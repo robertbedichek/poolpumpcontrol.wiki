@@ -23,3 +23,9 @@ A few conventions worth knowing when reading the controller schematic:
 - Global labels (the arrow-shaped tags) on "Roof Request +" and "Roof Request -" represent the two wires of the 150-foot signal cable to the solar thermal controller. When that controller asserts +12V across this pair, the optoisolator's output goes low, signaling the Arduino to start a roof-heating cycle.
 
 - The temperature sensor symbols (U2, U3, U4) are TMP36 analog temperature sensors in TO-92 packages. Pin 1 is +Vs (powered from +5V), pin 2 is Vout (passing through a 1 kΩ series resistor with a 100 nF capacitor to ground, forming a 1.6 kHz low-pass filter at each Arduino ADC input), and pin 3 is GND.
+
+
+## Sparkfun 4-Relay board
+
+<img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
+
