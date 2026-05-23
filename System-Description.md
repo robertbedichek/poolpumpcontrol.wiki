@@ -149,36 +149,3 @@ pump runtime, and time spent with the valve in roof position.
 
 The display is showing 9:17 in the morning, the Pool Pump on, Normal mode (not diagnostic mode), the pool temperature sensors are reporting 83.5F and 81.9F, the air temperature is 63.4F, the pressure is 13.6 PSI, the main pump has been running for 16 seconds and the boost pump is not running.
 
-## Operating modes
-
-The controller has six operating modes, accessible via the Select key:
-
-- **Normal** — default operational mode; all control logic active.
-- **Safe** — non-operational; useful for system inspection.
-- **Main Pump test** — manual control of main pump via Plus/Minus.
-- **Boost Pump test** — manual control of boost pump.
-- **24VAC test** — manual control of the diverter valve transformer.
-- **Diverter test** — manual control of valve direction.
-
-A diagnostic mode timeout (10 minutes) automatically returns the
-system to Normal mode if left in any diagnostic state.
-
-## Safety features
-
-- **Watchdog timer** — 8-second AVR hardware watchdog, reset every
-  iteration of the main loop. If anything hangs the loop for more than
-  8 seconds, the system reboots.
-- **Overpressure cutoff** — main pump shuts off if filter pressure
-  exceeds 23 PSI in pool mode or 25 PSI in roof mode.
-- **Maximum runtime limits** — main pump cannot run continuously for
-  more than 3 hours (or 2 hours in periodic-filter mode); boost pump
-  cannot run more than 1 hour (45 minutes in periodic mode).
-- **Drain-down enforcement** — main pump cannot restart for 5 minutes
-  after the diverter valve has been in roof mode, allowing the rooftop
-  piping to drain before pool water flow resumes.
-- **Sensor range validation** — temperatures outside reasonable bounds
-  (32–105 °F for pool water, 0–150 °F for outside air) are flagged as
-  sensor failures and excluded from control logic.
-- **Reset cause logging** — watchdog, brown-out, and power-on resets
-  are detected via the MCUSR register at boot and emitted in the serial
-  telemetry stream.
