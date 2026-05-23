@@ -56,10 +56,4 @@ relays for the 230VAC switching to SSRs) — knowing whether a reboot
 came from the watchdog vs a brown-out vs power-on I hope will help diagnose
 intermittent power or hang issues.
 
-## Telemetry
 
-The decision to log telemetry worked out very well.  I can often spot problems
-from the  [graphs](https://bedichek.org/home), but sometimes I have to look
-at the events that aren't graphed, but are present in the 
-[log file](https://bedichek.org/home/poolpumpcontrol.txt). The `gobble_poolpumpcontrol.py` parser script grew
-over time to match telemetry-format additions in the Arduino firmware.
