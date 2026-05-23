@@ -5,6 +5,13 @@ rooftop solar thermal panels.
 
 ## Controller
 
+The hardware is a SparkFun RedBoard (ATmega328P) in an enclosure mounted
+near the pool equipment, driving a SparkFun Qwiic Quad Relay board that
+in turn switches a pool pump contactor, a boost pump relay, a 24VAC
+transformer SSR, and the diverter valve direction relay. A 4×20 SerLCD
+displays operational status, and a host Mac mini reads the serial
+telemetry stream for logging and analysis.
+
 This is the controller before installation, in early 2025.
 
 <img alt="CF530F0C-A528-4818-BBDD-94C20AEAE93C_1_201_a" src="https://github.com/user-attachments/assets/b67f73f1-106c-44a7-87f7-0bd11e385c6d"/>
