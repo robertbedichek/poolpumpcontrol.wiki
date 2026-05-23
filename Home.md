@@ -11,9 +11,6 @@ with solar heating, runs scheduled daily filtering, enforces overpressure
 and runtime safety limits, and emits live telemetry over USB serial to a
 host computer for logging and remote visibility.
 
-[Photo: front view of the controller enclosure, showing the LCD display,
-red button, and four-key membrane keypad.]
-
 The hardware is a SparkFun RedBoard (ATmega328P) in an enclosure mounted
 near the pool equipment, driving a SparkFun Qwiic Quad Relay board that
 in turn switches a pool pump contactor, a boost pump relay, a 24VAC
