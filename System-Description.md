@@ -117,10 +117,6 @@ transformer being energized.  This is the diverter valve:
 <img width="621" height="417" alt="image" src="https://github.com/user-attachments/assets/c922df83-e237-478e-b210-10eea1608442" />
 
 
-## Sparkfun 4-Relay board
-
-<img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
-
 ## Display
 
 A SparkFun 4×20 SerLCD on the I²C bus shows the current time, valve
