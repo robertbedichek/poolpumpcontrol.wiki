@@ -73,15 +73,15 @@ Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
 
 ## Outputs
 
-The controller sends commands of the I2C bus to a Sparkfun 4-relay board.
+The controller sends commands of the I2C bus to a Sparkfun Qwiic Quad relay board.
 
 <img width="208" height="130" alt="image" src="https://github.com/user-attachments/assets/648964b1-a472-430f-8f84-7cfe7fdf296d" />
 
-The first two relays control SSRs that powers the main pump and the boost pump.  Here is a flow diagram for the main pump (the boost pump has the same flow).
+The relays 1 and 2 control SSRs that power the main pump and the boost pump, respectively.  This is a flow diagram for the main pump (the boost pump has the same flow).
 
 <img width="926" height="110" alt="image" src="https://github.com/user-attachments/assets/f727c5eb-1aa8-4a5b-ae46-1cb9d862b80b" />
 
-This is the double-pole SSR that is driven by Relay 1 and that gates the 230VAC to the main pump.
+This double-pole SSR is driven by Relay 1 and that gates the 230VAC to the main pump.
 
 <img width="628" height="843" alt="image" src="https://github.com/user-attachments/assets/d4cd533a-ac89-49f9-adab-f4b98f71f079" />
 
