@@ -27,5 +27,7 @@ A few conventions worth knowing when reading the controller schematic:
 
 ## Sparkfun 4-Relay board
 
+This board communicates with the Redboard via I<sup>2</sup>C using the Qwiic system (small four-pin connectors and cables between modules).
+
 <img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
 
