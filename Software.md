@@ -1,9 +1,8 @@
 ## Operating modes
 
-The controller code is in `poolpumpcontrol.ino` in this repository.  Here we give a brief overview of this code, but best to read the code to learn more. The controller has six operating modes, accessible via the Select key:
+The controller code is in `poolpumpcontrol.ino` in this repository.  Here we give a brief overview of this code, but best to read the code to learn more. The controller has five operating modes, accessible via the Select key:
 
 - **Normal** — default operational mode; all control logic active.
-- **Safe** — non-operational; useful for system inspection.
 - **Main Pump test** — manual control of main pump via Plus/Minus.
 - **Boost Pump test** — manual control of boost pump.
 - **24VAC test** — manual control of the diverter valve transformer.
@@ -11,6 +10,11 @@ The controller code is in `poolpumpcontrol.ino` in this repository.  Here we giv
 
 A diagnostic mode timeout (10 minutes) automatically returns the
 system to Normal mode if left in any diagnostic state.
+
+The diagnostic modes drive their outputs unconditionally: the
+overpressure cutoff and runtime limits below apply only in Normal mode.
+This is deliberate, so that a failed sensor (the pressure sensor, for
+example) cannot prevent exercising the pumps and valve.
 
 ## Safety features
 
@@ -20,7 +24,7 @@ system to Normal mode if left in any diagnostic state.
 - **Overpressure cutoff** — main pump shuts off if filter pressure
   exceeds 23 PSI in pool mode or 25 PSI in roof mode.
 - **Maximum runtime limits** — main pump cannot run continuously for
-  more than 3 hours (or 2 hours in periodic-filter mode); boost pump
+  more than 10 hours (or 2 hours in periodic-filter mode); boost pump
   cannot run more than 1 hour (45 minutes in periodic mode).
 - **Drain-down enforcement** — main pump cannot restart for 5 minutes
   after the diverter valve has been in roof mode, allowing the rooftop

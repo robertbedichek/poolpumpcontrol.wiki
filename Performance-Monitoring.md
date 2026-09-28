@@ -47,7 +47,8 @@ The fields of the data lines are:
 - **Boost pump state**
 - **Diverter request input** (1 = solar thermal controller is requesting roof mode)
 - **Valve in roof position** (1 = sending water to roof, 0 = returning to pool)
-- **Operating mode** (0 = Normal, others are diagnostic modes)
+- **Operating mode** (0 = Normal, 1 = Main Pump test, 2 = Boost Pump test,
+  3 = 24VAC test, 4 = Diverter test)
 - **Cause of last reboot**
 -- **W** Watchdog timer fired (no progress for eight seconds)
 -- **B** Brownout (low Vcc voltage)

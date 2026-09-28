@@ -66,7 +66,7 @@ The controller has four analog inputs and three digital inputs.
 There are also four keys on the controller enclosure
 (Select, Enter, Plus, Minus) used for entering diagnostic modes and
 adjusting time. The Select key cycles through operating modes (Normal,
-Safe, Main Pump test, Boost Pump test, 24VAC test, Diverter test).
+Main Pump test, Boost Pump test, 24VAC test, Diverter test).
 
 <img width="103" height="183" alt="image" src="https://github.com/user-attachments/assets/132a468f-c50e-4a00-8f92-a325c7029da5" />
 
