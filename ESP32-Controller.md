@@ -76,5 +76,6 @@ poolctl button                  # what the red button did
 poolctl upload on|off           # telemetry to bedichek.org
 ```
 
-New firmware must run for a minute before it is marked good; if it fails, the board goes back to
+The controller is at 192.168.1.7 (`poolpumpcontrol`, fixed in the firmware). New firmware must run for
+a minute and answer over the network before it is marked good; if it doesn't, the board goes back to
 the previous version on its own.
