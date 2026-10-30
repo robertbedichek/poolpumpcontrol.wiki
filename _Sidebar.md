@@ -4,6 +4,7 @@
 
 #### Current System
 
+- [ESP32 Controller](ESP32-Controller) (since Oct 2026)
 - [System Description](System-Description)
 - [Schematics](Schematics)
 - [Software](Software)

@@ -15,6 +15,7 @@ host computer for logging and remote visibility.
 
 ## Pages
 
+- [ESP32 Controller](ESP32-Controller) — the current controller (since October 2026); pages below describe the Arduino version unless noted
 - [System Description](System-Description) — hardware and signal flow
 - [Performance Monitoring](Performance-Monitoring) — telemetry format and logging
 - [Bill of Materials](Bill-of-Materials) — parts list and vendors

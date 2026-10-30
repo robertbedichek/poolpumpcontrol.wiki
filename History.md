@@ -34,6 +34,14 @@ SparkFun Qwiic ecosystem (Quad Relay, SerLCD) for the
 high-level peripherals, and conventional discrete components (contactor,
 SSR, transformer) for the actual load switching.
 
+## Migration to ESP32 (October 2026)
+
+The Arduino's link to the house, USB serial over the CAT5 run to a logger on homecontrol, was
+the weak point. In October 2026 the RedBoard, LCD, keys and Qwiic relay board were replaced by a
+Waveshare ESP32-S3-POE-ETH-8DI-8DO with a Waveshare Modbus analog input module: PoE over the same
+CAT5, isolated I/O, a battery-backed RTC, firmware updates over Ethernet, and telemetry sent
+straight to bedichek.org. See [ESP32 Controller](ESP32-Controller).
+
 ## Reliability improvements
 
 Before using double-pole SSRs to switch the 230VAC to the pumps, I used
