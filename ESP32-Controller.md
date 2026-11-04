@@ -1,4 +1,4 @@
-Since October 29, 2026 the pool controller runs on a **Waveshare ESP32-S3-POE-ETH-8DI-8DO**
+From November 2026 the pool controller is a **Waveshare ESP32-S3-POE-ETH-8DI-8RO** at 192.168.1.5 (it replaces the 8DO that ran from October 29, now a spare at .7, firmware commit 391f587), a
 industrial board instead of the SparkFun RedBoard (Arduino). The control logic is the Arduino's,
 with the changes listed below. The code is `poolcontrol_esp32/poolcontrol_esp32.ino` on the
 `esp32` branch.
@@ -14,7 +14,7 @@ telemetry straight to bedichek.org.
 
 | Part | Role |
 |---|---|
-| Waveshare ESP32-S3-POE-ETH-8DI-8DO | Controller: ESP32-S3, Ethernet with PoE (powered from the data closet PoE switch over the existing CAT5), 8 optically isolated inputs, 8 isolated Darlington outputs (500 mA sink), PCF85063 RTC with a CR1220 backup cell, isolated RS485 |
+| Waveshare ESP32-S3-POE-ETH-8DI-8RO | Controller: ESP32-S3, Ethernet with PoE (powered from the data closet PoE switch over the existing CAT5), 8 optically isolated inputs, 8 SPDT relays, PCF85063 RTC, isolated RS485 |
 | Waveshare Modbus RTU Analog Input 8CH | Reads the four 0-5 V sensors over RS485 (Modbus address 1, 9600 baud) |
 | Existing 5 V buck converter | Powers the sensors |
 | Existing 12 V supply | Powers the SSR inputs and the analog module |
@@ -25,19 +25,18 @@ The LCD, the four maintenance keys, the red button and the Qwiic quad relay boar
 
 | Terminal | Connection |
 |---|---|
-| DO1 | Main pump SSR |
-| DO2 | Boost pump SSR |
-| DO3 | Diverter valve 24 VAC transformer SSR |
-| DO4 | Diverter direction SPDT relay coil (to be added before solar heating resumes) |
-| DO GND | 12 V negative (DO COM to +12 V, for the outputs' flyback diodes) |
+| Relay 1 | Main pump SSR: COM to 12 V negative, NO to SSR -, SSR + on +12 V |
+| Relay 2 | Boost pump SSR, same way |
+| Relay 3 | Diverter valve 24 VAC transformer SSR, same way |
+| Relay 4 | Diverter direction: COM from the 24 VAC transformer, NO to the roof leg, NC to the pool leg |
 | DI1 | Mechanical timer switch (dry contact) |
 | DI2 | Solarthermal's pool-heat request (12 VDC when asserted) |
-| DI ground | Only the timer switch and the solarthermal pair, kept isolated from the box's other grounds |
+| DGND (not COM) | Only the timer switch and the solarthermal pair, kept isolated from the box's other grounds |
 | Analog CH1, CH2 | Pool temperature LM36s |
 | Analog CH3 | Filter pressure sensor |
 | Analog CH4 | Outside temperature LM36 |
 
-The DI ground is deliberately left off the box's common ground. The solarthermal request comes
+DGND is deliberately left off the box's common ground. The solarthermal request comes
 over more than 100 feet of wire from another part of the house; with the inputs' optical
 isolation, that run never shares a ground with the pool box. While it was tied to the common
 ground, the request input followed the timer switch and flickered.
