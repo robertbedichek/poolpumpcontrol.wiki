@@ -28,7 +28,7 @@ The LCD, the four maintenance keys, the red button and the Qwiic quad relay boar
 | Relay 1 | Main pump SSR: COM to 12 V negative, NO to SSR -, SSR + on +12 V |
 | Relay 2 | Boost pump SSR, same way |
 | Relay 3 | Diverter valve 24 VAC transformer SSR, same way |
-| Relay 4 | Diverter direction: COM from the 24 VAC transformer, NO to the roof leg, NC to the pool leg |
+| Relay 5 | Diverter direction: COM from the 24 VAC transformer, NO to the roof leg, NC to the pool leg |
 | DI1 | Mechanical timer switch (dry contact) |
 | DI2 | Solarthermal's pool-heat request (12 VDC when asserted) |
 | DGND (not COM) | Only the timer switch and the solarthermal pair, kept isolated from the box's other grounds |
