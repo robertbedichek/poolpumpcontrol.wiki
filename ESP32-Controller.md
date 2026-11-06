@@ -30,16 +30,33 @@ The LCD, the four maintenance keys, the red button and the Qwiic quad relay boar
 | Relay 3 | Diverter valve 24 VAC transformer SSR, same way |
 | Relay 5 | Diverter direction: COM from the 24 VAC transformer, NO to the roof leg, NC to the pool leg |
 | DI1 | Mechanical timer switch (dry contact) |
-| DI2 | Solarthermal's pool-heat request (12 VDC when asserted) |
-| DGND (not COM) | Only the timer switch and the solarthermal pair, kept isolated from the box's other grounds |
+| DI2 | Unused since 2026-11-05 (was solarthermal's 12 V pool-heat request; that now comes over the network) |
+| DGND (not COM) | Only the timer switch, kept isolated from the box's other grounds |
 | Analog CH1, CH2 | Pool temperature LM36s |
 | Analog CH3 | Filter pressure sensor |
 | Analog CH4 | Outside temperature LM36 |
 
-DGND is deliberately left off the box's common ground. The solarthermal request comes
-over more than 100 feet of wire from another part of the house; with the inputs' optical
-isolation, that run never shares a ground with the pool box. While it was tied to the common
-ground, the request input followed the timer switch and flickered.
+DGND is deliberately left off the box's common ground. While it was tied to the common ground, the
+old wired solarthermal request on DI2 followed the timer switch and flickered.
+
+## Pool-heat request from solarthermal
+
+Since 2026-11-05 solarthermal (192.168.1.9) asks for roof water over the network instead of the
+100-foot 12 V pair to DI2, which never worked on this board. It sends `POST /solar` with `on` or
+`off` every 30 seconds, and at once when its wish changes, with a token the two controllers share
+(`~/.config/solar-pool-link/peer_token`, compiled into both by `poolctl` and `stctl`).
+
+- An `on` holds for **90 seconds**. If the renewals stop (network down, solarthermal resetting),
+  the request lapses, the log says `# alert pool-heat request from solarthermal lapsed`, and the
+  usual drain-down follows, as when the wire went low.
+- Each reply says what the pool is doing, e.g.
+  `accepted=1 request=1 mode=normal valve=roof valve_power=1 main_pump=1 boost_pump=0 psi=12.3`.
+  `accepted=0` means a diag mode; the request is still recorded and acted on back in Normal.
+- solarthermal logs each change in the reply. In normal operation, if three minutes after asking
+  the pool doesn't show the diverter at roof and the main pump on, it drops the request, alerts
+  (`# alert pool not heating`) and leaves pool heating off for the rest of the day.
+- Test mode `poolctl mode solartest`: the request moves the diverter (to roof while it is on,
+  straight back to pool when it ends) and never touches the pumps.
 
 ## Behavior
 
@@ -70,11 +87,12 @@ poolctl status                  # current state as JSON, including raw sensor mi
 poolctl log -f                  # follow the log
 poolctl update                  # build and load new firmware over Ethernet
 poolctl mode pump|boost|24vac|diverter, then + or -   # test modes (back to Normal after 10 min)
+poolctl mode solartest          # solarthermal's request moves the diverter only
 poolctl mode normal
 poolctl button                  # what the red button did
 poolctl upload on|off           # telemetry to bedichek.org
 ```
 
-The controller is at 192.168.1.7 (`poolpumpcontrol`, fixed in the firmware). New firmware must run for
+The controller is at 192.168.1.5 (`poolpumpcontrol`, fixed in the firmware). New firmware must run for
 a minute and answer over the network before it is marked good; if it doesn't, the board goes back to
 the previous version on its own.
